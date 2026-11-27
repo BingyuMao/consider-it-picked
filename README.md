@@ -1,120 +1,69 @@
 # Consider It Picked
 
-Quick, useful options for everyday choices. The site currently helps with food and workouts without accounts, onboarding questions, or questionnaires.
+**Quick, useful options for everyday choices: what to eat and how to move.**
 
-## Use the site
+[**Open the app →**](https://bingyumao.github.io/consider-it-picked/)
 
-Choose the **Food** or **Workout** card on the home page.
+Small decisions add up. Consider It Picked helps with two of the most common ones in a couple of taps: choose **Food** or **Workout** and get a short set of relevant ideas to pick from. There is no account, no quiz, and no endless scrolling.
 
-- Food includes **Cook at Home**, **Eat Out**, and **Surprise Me**.
-- Workout includes **Work Out at Home**, **Work Out Nearby**, and **Surprise Me**.
-- At-home workouts can be filtered by type, time, level, and equipment, with written and video guidance. Each filter option shows how many workouts it leaves; options that would empty the grid are disabled rather than leading to a dead end.
-- Nearby workouts open destination-specific Maps searches such as a gym, pool, yoga studio, or dance studio.
-- Use the heart beside an item name to add it to **Saved**.
+## What you can do
 
-Favorites, completed choices, daily dismissals, and recent activity stay in the current browser. They are used only to improve variety and relevance.
+**Food**
 
-## Recommendation pipeline
+- **Cook at Home**: type the ingredients you have and see which dishes they make, with what you would still need.
+- **Eat Out**: browse dishes by cuisine or mood (spicy, cozy, light, vegetarian, quick, street food), search by name, and open a Maps search for places nearby.
+- **Surprise Me**: eight varied ideas that suit the time of day.
 
-1. Use the selected category and path to build an eligible set.
-2. Remove anything hidden for today and apply the selected filters.
-3. Gently weight time, favorites, recent choices, recovery, and variety where relevant.
-4. Present a small grid of relevant food or workout choices.
-5. Save history only after the user explicitly chooses or completes something.
+**Workout**
 
-Exercise calories are broad MET-based estimates for a reference adult weighing 70 kg / 154 lb. Food calories are broad ranges for typical servings. Both are general context rather than medical or weight-loss advice.
+- **Work Out at Home**: filter by type, time, level, and equipment. Each option shows how many workouts it leaves, and links lead to written and video guides.
+- **Work Out Nearby**: pick a workout, then open the right Maps search for a gym, pool, studio, or outdoor spot.
+- **Surprise Me**: a varied mix from home, studios, gyms, pools, and outdoors.
 
-## Run locally
+**Everywhere**
 
-Serve the folder so the service worker and relative paths behave normally:
+- Tap the heart on any item to save it, and use "Not today" to hide something until tomorrow.
+- Light and dark themes, following your device by default.
+- Installable as an app on your phone or computer, and the basics work offline once you have visited.
 
-```bash
-npm start          # python3 -m http.server 8000
-```
+## How it decides
 
-Open `http://localhost:8000`, then run the project audit with:
+Suggestions come from a hand-built collection of more than 120 dishes and 50 workouts. Choices are varied gently using the time of day, your favorites, and what you picked recently. All of that stays on your device.
 
-```bash
-npm test           # node tests/audit.js
-```
-
-The audit needs Node 18 or newer and has no dependencies. It checks the dish and
-movement databases for structural problems, renders every view against a small
-DOM stub to catch render-time errors, and asserts the invariants that are easy
-to regress by hand: that no at-home filter combination dead-ends, that the
-counts on each filter chip match the grid it produces, that every workout
-opens cleanly in each setting it advertises, and that a photo is credited
-wherever it appears. GitHub Actions runs it on every push and pull request.
-
-## Deploy with GitHub Pages
-
-This is a static site with no build step, backend, API key, or environment file.
-
-1. Create a GitHub repository named `consider-it-picked` and push this folder to its `main` branch.
-2. Open **Settings → Pages** in GitHub.
-3. Choose **Deploy from a branch**, then select **main / (root)**.
-4. Visit `https://BingyuMao.github.io/consider-it-picked/` after deployment finishes.
-
-The application shell works offline after a successful visit. Photos, maps, videos, and other external searches require an internet connection.
+Calorie figures are broad estimates: ranges for typical food servings, and for exercise a reference adult weighing 70 kg (154 lb). They are general context, not medical or weight-loss advice.
 
 ## Privacy
 
-There is no account, no analytics, no tracking script, and no backend. Favorites,
-history, dismissals, and the cached photo list live in this browser's
-`localStorage` and are never transmitted anywhere. Clearing site data removes
-all of it.
+There are no accounts, no analytics, no tracking, and no backend. Your favorites, choices, and dismissals are stored only in your browser, and clearing the site's data removes them.
 
-Two things do leave the browser, both only as ordinary web requests:
+Two kinds of requests do leave your browser:
 
-- **Photos.** Workout photos are fixed files on Wikimedia Commons, so showing a card just loads an image from Wikimedia. Dish cards also query Wikipedia and Wikimedia Commons for a photo, which reveals to those sites that someone is looking up that dish. Dish results are cached locally for seven days to keep the traffic low.
-- **Links you tap.** Maps, recipe, and video actions open Google, Apple Maps, or YouTube in a new tab, at which point their own terms and tracking apply.
+- **Photos** are loaded from Wikipedia and Wikimedia Commons. For dishes, the app asks those sites for a photo by the dish's name.
+- **Links you tap** (Maps, recipe searches, videos) open Google, Apple Maps, or YouTube in a new tab, where their own terms apply.
 
-## Attribution and licensing
+## Run it yourself
 
-Photos are not bundled with this repository. They are loaded at runtime from
-Wikipedia and Wikimedia Commons, and each file carries its own licence — some
-public domain, many CC BY or CC BY-SA, which require credit.
+It is a static site with no build step and no dependencies.
 
-Workout photos are chosen by hand: each workout in `exercise-data.js` names one
-reviewed Commons file (`img`), with its licence recorded beside it. Dish photos
-are still picked automatically from Wikipedia and Commons by filename rules.
+```bash
+npm start      # serve it at http://localhost:8000
+npm test       # run the built-in checks (Node 18 or newer)
+```
 
-To respect that, every card displays a source label on the photo, and opening
-any item names the specific file and links to its Wikimedia file page, where the
-author and licence terms live. Because a card is a button, it cannot itself hold
-a link; the label plus the linked detail view is how attribution is carried.
+To publish your own copy, serve the folder from any static host. On GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.
 
-If you fork this project and add your own images, keep the credit path intact or
-replace it with one appropriate to your sources. Note also that Wikimedia asks
-API clients to identify themselves and to keep request rates modest; the request
-queue and the seven-day cache in `app.js` (used for dish photos) exist for that
-reason, so avoid removing them. Wikimedia also only serves certain thumbnail
-widths (250, 330, 500, 960, and so on); other widths return HTTP 400, which is
-why the audit checks the curated URLs.
+## Photo credits
 
-## References
+Photos are not stored in this repository. They come from Wikimedia Commons and Wikipedia, and each file keeps its own licence (public domain, CC BY, CC BY-SA, and similar). Every photo is labelled on its card, and opening an item shows the file name with a link to its Wikimedia page, where the author and licence are listed. If you add your own images, keep that credit in place.
+
+## Health guidance
+
+Activity information draws on these public sources:
 
 - [CDC adult physical activity guidance](https://www.cdc.gov/physical-activity-basics/adding-adults/index.html)
 - [Physical Activity Guidelines for Americans](https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/top-10-things-know)
 - [Adult Compendium of Physical Activities](https://pacompendium.com/adult-compendium/)
 
-## Known gaps
-
-- **The health numbers are unsourced estimates.** The 122 calorie ranges and 56 MET ranges are broad and plausible, but none is individually cited. They are presented as general context, never as measurement, and every view that shows them says so. Citing the Compendium activity codes for the MET ranges is the first thing to fix.
-- **Deep filter combinations are still narrow.** Thirty-five at-home workouts across four facets leave most three- and four-facet combinations resolving to one or two results. Six facet pairs have nothing behind them at all, and all six are genuinely absurd rather than missing content — cardio with a yoga mat, mobility work with dumbbells. The audit pins that list, so a seventh has to be argued for.
-- **Seven workouts have no photo yet** (`noPhoto: true`): Chair Strength Circuit, Elliptical Session, Standing Core, Seated Core, 10-Minute Band Circuit, Band Anti-Rotation Core and Chair Yoga. Commons had nothing that both shows the exercise and passes review, so they keep the placeholder figure rather than a wrong picture. Several other photos are acceptable rather than ideal (Stair Walking is motion-blurred, Casual Court Sport is a beach game), and a few share a photoshoot. Replace any of them by editing `img` in `exercise-data.js`.
-- **Dish photos are still chosen automatically**, using the same filename heuristics that misfired for workouts. They have not been audited, and a curated pass like the workout one is the natural next step.
-- **Some dishes share a Wikipedia article** — gyoza and dumplings, for one — so they can draw the same photo. Each sets a distinct image query, which usually separates them, but not reliably. Workouts are unaffected because each has its own curated photo.
-
-## Roadmap
-
-- Review and source every nutrition range and activity MET range, and curate the dish photos the way the workout photos were.
-- Add automated responsive-layout and service-worker checks; the audit currently covers structure, rendering, filter behaviour, and attribution.
-- Add more one-answer decisions such as a short break, one useful task, a free-time activity, and weather-aware clothing suggestions.
-- Keep questionnaires, mandatory accounts, chat-first interaction, and false health precision out of the default experience.
-
 ## License
 
-[MIT](LICENSE) © Bingyu Mao. The licence covers the code and the written content
-of this repository. It does not cover the Wikipedia and Wikimedia Commons photos
-loaded at runtime, which remain under their own individual licences.
+[MIT](LICENSE) © Bingyu Mao. The licence covers the code and written content in this repository, not the Wikimedia photos, which keep their own licences.
