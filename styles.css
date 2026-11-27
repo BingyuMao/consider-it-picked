@@ -1,0 +1,1099 @@
+/* ============================================================
+   Consider It Picked — styles
+   Apple-inspired discipline: generous whitespace, restrained
+   palette, strong type scale, hairline borders, subtle motion.
+   One warm accent color; photos do the talking.
+   ============================================================ */
+
+/* Morandi palette: muted, grey-washed tones that are easy on the
+   eyes. Light theme is the default; [data-theme="dark"] overrides.
+   The theme is set on <html> by app.js (system preference first,
+   user's toggle wins).                                            */
+:root {
+  --bg: #f2f0ec;            /* warm putty grey */
+  --surface: #faf9f6;
+  --ink: #3b3833;           /* soft charcoal, not pure black */
+  --ink-2: #57534c;         /* secondary text (kept dark enough to read) */
+  --ink-3: #6f6a62;         /* tertiary / fine print */
+  --hairline: rgba(59, 56, 51, 0.10);
+  --accent: #89503c;        /* Morandi dusty clay, AA for text */
+  --accent-hover: #754330;
+  --button-accent: #89503c;
+  --accent-soft: #ede2dc;
+  --fill: #e9e6e0;          /* neutral button fill */
+  --fill-hover: #dfdbd3;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --good: #4a7a5c;
+  --icon-green: #e2e8de;    /* muted sage */
+  --icon-violet: #e4e0e8;   /* muted lilac grey */
+  --shadow: 0 1px 3px rgba(59, 56, 51, 0.05);
+  --shadow-hover: 0 8px 28px rgba(59, 56, 51, 0.10);
+  --choice-card-width: 212px;
+  --choice-card-height: 176px;
+}
+
+[data-theme="dark"] {
+  /* Neutral-warm deep grey: dark enough to recede, warm enough to
+     flatter food. Photos stay bright and become the warmest thing
+     on screen, so they draw the eye instead of the UI. */
+  --bg: #21201e;
+  --surface: #2a2927;
+  --ink: #eae7e1;
+  --ink-2: #b9b4ab;
+  --ink-3: #aaa49b;
+  --hairline: rgba(234, 231, 225, 0.09);
+  --accent: #e2a182;        /* warm apricot-clay */
+  --accent-hover: #edb194;
+  --button-accent: #92553e;
+  --accent-soft: #3a322c;
+  --fill: #363431;
+  --fill-hover: #413f3b;
+  --good: #8dbb9d;
+  --icon-green: #343b32;
+  --icon-violet: #38343d;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.47;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+button { font-family: inherit; cursor: pointer; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid transparent;
+  z-index: 50;
+}
+.brand {
+  background: none;
+  border: none;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.brand-logo { width: 28px; height: 28px; border-radius: 7px; }
+.topbar-right { display: flex; align-items: center; gap: 4px; }
+.btn-ghost {
+  background: none;
+  border: none;
+  border-radius: 999px;
+  padding: 0 16px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+  transition: opacity 0.15s ease;
+}
+.btn-ghost:hover { opacity: 0.7; }
+.saved-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+}
+.saved-btn:hover { background: var(--fill); }
+.saved-heart { font-size: 25px; line-height: 1; }
+.saved-heart.has-saved { color: #c53f4a; }
+.saved-count {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+}
+@media (max-width: 520px) {
+  .topbar { padding: 10px 16px; }
+  .brand span { display: none; }
+  .btn-ghost { padding-inline: 12px; }
+}
+
+/* ---------- Main ---------- */
+#app {
+  flex: 1;
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 16px 24px 80px;
+}
+
+/* ---------- Home ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 6vh;
+}
+.home h1 {
+  font-size: clamp(32px, 5.5vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.home .sub {
+  color: var(--ink-2);
+  font-size: 18px;
+  font-weight: 400;
+  margin: 14px 0 22px;
+}
+.home-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, var(--choice-card-width));
+  grid-auto-rows: 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  justify-content: center;
+}
+.category-buttons {
+  grid-template-columns: repeat(2, var(--choice-card-width));
+  max-width: 620px;
+}
+@media (max-width: 720px) {
+  .home-buttons, .category-buttons { grid-template-columns: var(--choice-card-width); max-width: 100%; }
+}
+.big-btn {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 28px 20px 26px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  justify-content: center;
+}
+.choice-card {
+  width: var(--choice-card-width);
+  min-width: var(--choice-card-width);
+  max-width: var(--choice-card-width);
+  height: var(--choice-card-height);
+  min-height: var(--choice-card-height);
+  max-height: var(--choice-card-height);
+  margin: 0;
+}
+.big-btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+.big-btn:active { transform: translateY(0); }
+.big-btn .icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.big-btn.cook .icon      { background: var(--icon-green); }
+.big-btn.out .icon       { background: var(--accent-soft); }
+.big-btn.surprise .icon  { background: var(--icon-violet); }
+.big-btn.workout-home .icon { background: var(--icon-green); }
+.big-btn.workout-nearby .icon { background: var(--accent-soft); }
+.big-btn.workout-surprise .icon { background: var(--icon-violet); }
+.big-btn.food-category .icon { background: var(--accent-soft); }
+.big-btn.workout-category .icon { background: var(--icon-green); }
+.big-btn .icon > svg:not(.movement-figure) {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.big-btn .movement-figure { width: 45px; height: 45px; }
+.big-btn .title {
+  min-height: 22px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.big-btn .caption {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.home-memory {
+  margin-top: 44px;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 10px 20px;
+}
+
+/* ---------- Section headers ---------- */
+.view-head { margin: 16px 0 8px; }
+.view-head h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.view-head .hint {
+  color: var(--ink-2);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+/* ---------- Search ---------- */
+.search-row { margin-top: 14px; }
+.search-row input {
+  width: 100%;
+  max-width: 420px;
+  padding: 0 18px;
+  min-height: 46px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 15%, transparent);
+}
+.search-row input::placeholder { color: var(--ink-3); }
+
+/* ---------- Cuisine chips ---------- */
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 16px 2px;
+  scrollbar-width: none;
+}
+.chips.moods { padding-top: 0; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  border: none;
+  background: var(--fill);
+  border-radius: 999px;
+  padding: 0 16px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+.chip:hover { background: var(--fill-hover); }
+.chip.active { background: var(--ink); color: var(--bg); }
+.chip.muted { opacity: 0.45; text-decoration: line-through; }
+
+/* ---------- Dish grid ----------
+   Fixed column counts so rows always fill completely:
+   4 columns on desktop, 2 on small screens.
+   Feed shows 12 cards (3×4 desktop, 6×2 mobile).    */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  margin-top: 8px;
+}
+@media (max-width: 719px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+
+.dish-card {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 0;
+  animation: rise 0.35s ease backwards;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.dish-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+/* Photo area: real image on top of an emoji placeholder */
+.art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.art .ph { font-size: 44px; }
+.art .ph, .movement-figure { transition: opacity 0.15s ease; }
+.art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 1;
+  transition: opacity 0.4s ease;
+  /* Uniform "food look": photos come from many photographers,
+     so nudge them toward one warm, appetizing style. */
+  filter: saturate(1.14) contrast(1.05) brightness(1.02);
+}
+.art img.loaded { opacity: 1; }
+.art.has-photo .ph, .art.has-photo .movement-figure { opacity: 0; }
+/* Shared finish on every photo: gentle warm cast + soft bottom
+   vignette. Evens out mismatched lighting between sources. */
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(255, 214, 170, 0.06), rgba(255, 214, 170, 0) 40%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, rgba(29, 29, 31, 0.12));
+}
+
+.art-credit {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  z-index: 3;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(20, 19, 18, 0.5);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+.recipe-card .art-credit { right: 3px; bottom: 3px; padding: 0 4px; font-size: 8px; }
+
+.dish-card .label {
+  height: 128px;
+  min-height: 128px;
+  padding: 12px 14px 14px;
+  flex: 0 0 128px;
+  display: flex;
+  flex-direction: column;
+}
+.dish-card .label .name {
+  min-height: 38px;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.dish-card .label .cuisine {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.movement-card .label {
+  height: 128px;
+  min-height: 128px;
+  flex-basis: 128px;
+}
+.movement-card .label .name {
+  min-height: 38px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.movement-card .label .cuisine { line-height: 1.35; }
+.movement-place {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--ink-3);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-calories {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.grid > *:nth-child(2)  { animation-delay: 0.03s; }
+.grid > *:nth-child(3)  { animation-delay: 0.06s; }
+.grid > *:nth-child(4)  { animation-delay: 0.09s; }
+.grid > *:nth-child(5)  { animation-delay: 0.12s; }
+.grid > *:nth-child(6)  { animation-delay: 0.15s; }
+.grid > *:nth-child(7)  { animation-delay: 0.18s; }
+.grid > *:nth-child(8)  { animation-delay: 0.21s; }
+.grid > *:nth-child(9)  { animation-delay: 0.24s; }
+.grid > *:nth-child(10) { animation-delay: 0.27s; }
+.grid > *:nth-child(11) { animation-delay: 0.30s; }
+.grid > *:nth-child(12) { animation-delay: 0.33s; }
+
+/* ---------- Buttons ---------- */
+.more-row { display: flex; justify-content: center; margin-top: 36px; }
+.btn-primary {
+  border: none;
+  background: var(--button-accent);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0 28px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { opacity: 0.72; cursor: default; }
+.btn-secondary {
+  border: none;
+  background: var(--fill);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0 28px;
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+.btn-secondary:hover { background: var(--fill-hover); }
+
+/* ---------- Surprise view ---------- */
+.surprise-head {
+  text-align: center;
+  margin: 24px 0 4px;
+}
+.surprise-head h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.surprise-head .hint { color: var(--ink-2); font-size: 15px; margin-top: 6px; }
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+}
+
+/* ---------- Empty states ---------- */
+.decision-empty {
+  max-width: 520px;
+  margin: 13vh auto 0;
+  text-align: center;
+}
+.decision-empty .decision-emoji { font-size: 64px; margin-bottom: 12px; }
+.decision-empty .decision-figure {
+  width: 86px;
+  height: 86px;
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--icon-green);
+}
+.decision-empty .decision-figure svg { width: 64px; height: 64px; }
+.decision-empty h1 { font-size: 28px; }
+.decision-empty p { color: var(--ink-2); margin: 8px 0 24px; }
+
+/* ---------- Workout grids ---------- */
+.movement-art { isolation: isolate; }
+.movement-figure {
+  width: 88px;
+  height: 88px;
+  position: relative;
+  z-index: 0;
+  overflow: visible;
+}
+.movement-figure circle { fill: var(--accent); stroke: none; }
+.movement-figure path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.workout-filters { margin-bottom: 2px; }
+.food-surprise-grid, .workout-surprise-grid { margin-top: 22px; }
+.workout-filter-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 26px;
+  margin: 20px 0 24px;
+  padding: 22px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.filter-group { min-width: 0; border: 0; }
+.filter-group legend {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.filter-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.filter-chip { position: relative; flex: 0 0 auto; }
+.filter-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.filter-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+.filter-count {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.filter-chip input:checked + span { background: var(--ink); color: var(--bg); }
+.filter-chip input:checked + span .filter-count { color: var(--bg); opacity: 0.72; }
+.filter-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Zero-result options stay visible so the shape of the catalogue is legible,
+   but can't be selected into a dead end. */
+.filter-chip.is-empty span {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.filter-summary {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 5px;
+}
+.filter-summary strong { font-size: 14px; }
+.clear-filters {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+}
+.applied-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 5px 0 13px; }
+.applied-filters button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 12px;
+}
+.applied-filters button span { margin-left: 4px; font-size: 16px; }
+.guidance-note {
+  max-width: 720px;
+  margin: 30px auto 0;
+  color: var(--ink-3);
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.55;
+}
+.guidance-note a, .photo-credit a { color: var(--accent); }
+
+@media (max-width: 680px) {
+  .workout-filter-panel { grid-template-columns: 1fr; padding: 18px; }
+  .filter-options { flex-wrap: nowrap; overflow-x: auto; padding: 2px; scrollbar-width: none; }
+  .filter-options::-webkit-scrollbar { display: none; }
+}
+
+/* ---------- Cook view ---------- */
+.cook-view { max-width: 680px; margin: 0 auto; }
+.ing-input-row { position: relative; margin: 20px 0 12px; }
+.ing-input-row input {
+  width: 100%;
+  padding: 0 18px;
+  min-height: 52px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ing-input-row input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 102, 46, 0.12);
+}
+.ing-suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-hover);
+  z-index: 40;
+  overflow: hidden;
+}
+.ing-suggest button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 12px 18px;
+  border: none;
+  background: none;
+  font-size: 15px;
+}
+.ing-suggest button:hover { background: var(--fill); }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; min-height: 34px; }
+.ing-tag {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+.ing-tag:hover { background: #f5e0d2; }
+.pantry-hint { font-size: 14px; color: var(--ink-2); margin-bottom: 16px; }
+.pantry-hint button {
+  background: none; border: none; color: var(--accent);
+  font-weight: 600; font-size: 14px;
+}
+
+.recipe-card {
+  display: flex;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  margin-bottom: 12px;
+  width: 100%;
+  text-align: left;
+  align-items: center;
+  height: 116px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: rise 0.3s ease backwards;
+}
+.recipe-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+.recipe-card .art {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 88px;
+  aspect-ratio: auto;
+  border-radius: var(--radius-sm);
+}
+.recipe-card .art .ph { font-size: 34px; }
+.recipe-card .info { flex: 1; min-width: 0; }
+.recipe-card .info .name { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.recipe-card .info .meta { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
+.recipe-card .info .match { font-size: 13px; margin-top: 6px; }
+.recipe-card .info .name,
+.recipe-card .info .meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recipe-card .info .match {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.recipe-card .info .match .have { color: var(--good); font-weight: 500; }
+.recipe-card .info .match .need { color: var(--ink-3); }
+.empty-note {
+  text-align: center;
+  color: var(--ink-2);
+  padding: 40px 10px;
+  font-size: 15px;
+}
+
+/* ---------- Saved ---------- */
+.saved-head { margin-bottom: 22px; }
+.saved-section { margin-top: 34px; }
+.saved-section + .saved-section { margin-top: 50px; }
+.saved-section-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.saved-section-head h2 { font-size: 22px; }
+.saved-section-head span {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+.saved-empty-heart { color: #c53f4a; font-size: 62px; line-height: 1; }
+.saved-empty .btn-secondary { margin-left: 8px; }
+
+/* ---------- Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal {
+  background: var(--surface);
+  border-radius: 22px;
+  width: 100%;
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
+  animation: rise 0.25s ease;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+}
+/* Compact detail layout: small photo thumbnail beside the title,
+   making room for description + nutrition without scrolling. */
+.modal .body { padding: 22px 26px 26px; position: relative; }
+.modal .close-x {
+  position: absolute;
+  top: 12px; right: 12px;
+  background: var(--fill);
+  border: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 14px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.modal .close-x:hover { background: var(--fill-hover); }
+.modal .modal-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-right: 48px;
+}
+.modal .modal-title { flex: 1; min-width: 0; }
+.modal .art.thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  aspect-ratio: auto;
+  border-radius: var(--radius-sm);
+}
+.modal .art.thumb .ph { font-size: 32px; }
+.modal .movement-art.thumb {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  aspect-ratio: auto;
+  border-radius: var(--radius-sm);
+}
+.modal .movement-art.thumb .movement-figure { width: 52px; height: 52px; }
+.modal .cuisine-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+.title-with-heart {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.modal h2 { min-width: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.favorite-heart {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--ink-2);
+  font-size: 26px;
+  line-height: 1;
+}
+.favorite-heart:hover { background: var(--fill); }
+.favorite-heart.is-saved { color: #c53f4a; }
+[data-theme="dark"] .favorite-heart.is-saved, [data-theme="dark"] .saved-heart.has-saved { color: #ff7b86; }
+.modal p.desc {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.photo-credit {
+  min-height: 14px;
+  margin: -8px 0 9px 86px;
+  font-size: 10px;
+}
+.photo-credit:empty { display: none; }
+
+/* ---------- Nutrition block ---------- */
+.nutri {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+/* kcal and verdict are ALWAYS stacked on separate rows so every
+   dish card looks identical regardless of text length. */
+.nutri-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.kcal-chip {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.meal-verdict { font-size: 13px; font-weight: 600; color: var(--ink); }
+.nutri-tip, .nutri-next {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.equipment-note {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.nutri-next strong { color: var(--ink); font-weight: 600; }
+.nutri-note {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.modal .action-grid { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 48px; gap: 10px; }
+.modal .action-grid a, .modal .action-grid button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 48px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease;
+  text-align: center;
+}
+.modal .action-grid a:hover, .modal .action-grid button:hover { background: var(--fill-hover); }
+.modal .eat-btn {
+  grid-column: 1 / -1;
+  background: var(--button-accent) !important;
+  color: #fff !important;
+  font-size: 16px !important;
+}
+.modal .eat-btn:hover { background: var(--accent-hover) !important; }
+.modal .not-today {
+  margin-top: 14px;
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--ink-2);
+  font-size: 13px;
+  padding: 8px;
+  transition: color 0.15s ease;
+}
+.modal .not-today:hover { color: var(--ink); }
+.modal-safety {
+  color: var(--ink-3);
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 10px;
+  text-align: center;
+}
+.modal-open { overflow: hidden; }
+
+@media (max-width: 420px) {
+  .modal-backdrop { padding: 8px; }
+  .modal { max-height: 94vh; }
+  .modal .body { padding: 18px; }
+  .modal .modal-top { gap: 10px; }
+  .modal .art.thumb,
+  .modal .movement-art.thumb {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .modal h2 { font-size: 20px; }
+  .saved-empty .btn-secondary { margin: 8px 0 0; }
+}
+
+/* ---------- Toast ---------- */
+.toast a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.toast {
+  position: fixed;
+  bottom: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--bg);
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-hover);
+  z-index: 200;
+  animation: rise 0.25s ease;
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center;
+  color: var(--ink-3);
+  font-size: 12px;
+  padding: 20px;
+}
+
+/* In dark mode, mute the pastel placeholder gradients and dim
+   photos slightly so cards don't glare. */
+/* Photos are IDENTICAL in both themes — no dark-mode filtering.
+   Only the empty placeholder tile is dimmed, via an overlay that
+   real photos (absolutely positioned, later in paint order) cover
+   completely once they load. */
+[data-theme="dark"] .art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(33, 32, 30, 0.5);
+}
+
+/* ---------- Theme toggle (bottom-right) ---------- */
+.theme-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 150;
+  transition: transform 0.15s ease, background 0.25s ease;
+}
+.theme-toggle:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.hidden { display: none !important; }

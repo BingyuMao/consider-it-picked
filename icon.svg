@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Consider It Picked logo">
+  <rect width="512" height="512" rx="112" fill="#89503c"/>
+  <rect x="112" y="132" width="246" height="250" rx="52" fill="#e2e8de" transform="rotate(-9 235 257)"/>
+  <rect x="154" y="132" width="246" height="250" rx="52" fill="#e4e0e8" transform="rotate(9 277 257)"/>
+  <rect x="136" y="126" width="240" height="260" rx="52" fill="#faf9f6"/>
+  <path d="M195 258l42 42 86-98" fill="none" stroke="#89503c" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

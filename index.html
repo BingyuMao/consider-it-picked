@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consider It Picked — One-tap everyday decisions</title>
+  <meta name="description" content="Consider It Picked gives one useful suggestion for everyday decisions such as what to eat or how to move. No quiz, account, or endless list." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <!-- Install-on-phone (PWA) -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#f2f0ec" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#21201e" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Consider It Picked" />
+  <meta property="og:description" content="One-tap suggestions for everyday micro-decisions. No quiz, account, or endless list." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://BingyuMao.github.io/consider-it-picked/" />
+  <meta property="og:image" content="https://BingyuMao.github.io/consider-it-picked/icon-512.png" />
+  <meta property="og:image:alt" content="Consider It Picked logo: a checkmark on a stack of cards" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <button class="brand" id="brandBtn" aria-label="Consider It Picked home"><img class="brand-logo" src="icon.svg" alt="" /> <span>Consider It Picked</span></button>
+    <div class="topbar-right" id="topbarRight"></div>
+  </header>
+
+  <main id="app"></main>
+
+  <!-- Food and movement detail modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Light/dark toggle (defaults to system preference) -->
+  <button class="theme-toggle" id="themeBtn" aria-label="Switch light/dark theme">🌙</button>
+
+  <footer class="footer" id="siteFooter">
+    No account or analytics. Your choices stay in this browser. Photos come from Wikipedia and Wikimedia Commons, each under its own licence; open any item for its credit and licence link.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="exercise-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

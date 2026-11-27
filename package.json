@@ -1,0 +1,27 @@
+{
+  "name": "consider-it-picked",
+  "version": "1.0.0",
+  "description": "Quick, useful options for everyday choices such as what to eat and how to move. A static, dependency-free progressive web app.",
+  "homepage": "https://BingyuMao.github.io/consider-it-picked/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BingyuMao/consider-it-picked.git"
+  },
+  "license": "MIT",
+  "author": "Bingyu Mao",
+  "private": true,
+  "scripts": {
+    "test": "node tests/audit.js",
+    "start": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "decision-helper",
+    "pwa",
+    "static-site",
+    "food",
+    "workout"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
